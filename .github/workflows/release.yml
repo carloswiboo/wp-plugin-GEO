@@ -1,0 +1,29 @@
+name: Release plugin
+
+on:
+  push:
+    tags:
+      - 'v*'
+
+permissions:
+  contents: write
+
+jobs:
+  build-and-release:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Build plugin zip
+        run: |
+          mkdir -p build
+          rsync -a --exclude='.git' --exclude='.github' geo-seo-suite/ build/geo-seo-suite/
+          cd build
+          zip -r ../geo-seo-suite.zip geo-seo-suite
+
+      - name: Create GitHub Release
+        uses: softprops/action-gh-release@v2
+        with:
+          files: geo-seo-suite.zip
+          generate_release_notes: true
