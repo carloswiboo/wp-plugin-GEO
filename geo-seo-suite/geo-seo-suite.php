@@ -1,7 +1,7 @@
 <?php
 /**
  * Plugin Name:       GEO SEO Suite
- * Plugin URI:         https://github.com/TU-USUARIO-GITHUB/geo-seo-suite
+ * Plugin URI:         https://github.com/carloswiboo/wp-plugin-GEO
  * Description:        Prepara el sitio para buscadores tradicionales (SEO) y para motores de IA generativa (GEO): datos estructurados, control de bots de IA, llms.txt, sitemap y más.
  * Version:             1.0.0
  * Requires at least:  6.0
@@ -10,7 +10,7 @@
  * License:             GPL-2.0-or-later
  * License URI:         https://www.gnu.org/licenses/gpl-2.0.html
  * Text Domain:         geo-seo-suite
- * Update URI:          https://github.com/TU-USUARIO-GITHUB/geo-seo-suite
+ * Update URI:          https://github.com/carloswiboo/wp-plugin-GEO
  */
 
 if ( ! defined( 'ABSPATH' ) ) {
@@ -28,7 +28,7 @@ define( 'GEO_SEO_BASENAME', plugin_basename( __FILE__ ) );
  * Cambiar TU-USUARIO-GITHUB por el usuario/organización real antes del primer release.
  * Ver RELEASE_STEPS.md para el proceso completo.
  */
-define( 'GEO_SEO_UPDATE_REPO', 'https://github.com/TU-USUARIO-GITHUB/geo-seo-suite/' );
+define( 'GEO_SEO_UPDATE_REPO', 'https://github.com/carloswiboo/wp-plugin-GEO/' );
 
 require GEO_SEO_DIR . 'includes/updater/plugin-update-checker/plugin-update-checker.php';
 
