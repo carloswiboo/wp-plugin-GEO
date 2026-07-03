@@ -4,7 +4,7 @@ Tags: seo, geo, ai, schema, llms.txt
 Requires at least: 6.0
 Tested up to: 6.7
 Requires PHP: 7.4
-Stable tag: 1.0.1
+Stable tag: 1.1.0
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -20,6 +20,9 @@ GEO SEO Suite añade a tu sitio todo lo necesario para:
 Este plugin se distribuye fuera del directorio oficial de WordPress.org y se actualiza automáticamente desde GitHub Releases.
 
 == Changelog ==
+
+= 1.1.0 =
+* Nuevo: botón "Seleccionar imagen" (biblioteca de medios de WordPress) con vista previa para Logo, Imagen social por defecto e Imagen Open Graph por entrada.
 
 = 1.0.1 =
 * Datos de autor actualizados en la cabecera del plugin (Author, Author URI).

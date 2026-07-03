@@ -26,6 +26,21 @@ class Post_Meta_Box {
 	public function __construct() {
 		add_action( 'add_meta_boxes', array( $this, 'register' ) );
 		add_action( 'save_post', array( $this, 'save' ) );
+		add_action( 'admin_enqueue_scripts', array( $this, 'enqueue_assets' ) );
+	}
+
+	public function enqueue_assets( $hook ) {
+		if ( ! in_array( $hook, array( 'post.php', 'post-new.php' ), true ) ) {
+			return;
+		}
+
+		$screen = get_current_screen();
+		if ( ! $screen || ! in_array( $screen->post_type, array( 'post', 'page' ), true ) ) {
+			return;
+		}
+
+		wp_enqueue_media();
+		wp_enqueue_script( 'geo-seo-admin', GEO_SEO_URL . 'assets/js/admin.js', array( 'jquery' ), GEO_SEO_VERSION, true );
 	}
 
 	public function register() {
@@ -62,8 +77,8 @@ class Post_Meta_Box {
 			<input type="text" class="widefat" id="geo_seo_canonical" name="_geo_seo_canonical" value="<?php echo esc_attr( $values['_geo_seo_canonical'] ); ?>" />
 		</p>
 		<p>
-			<label for="geo_seo_og_image"><strong><?php esc_html_e( 'Imagen para redes sociales (Open Graph) - URL', 'geo-seo-suite' ); ?></strong></label><br />
-			<input type="text" class="widefat" id="geo_seo_og_image" name="_geo_seo_og_image" value="<?php echo esc_attr( $values['_geo_seo_og_image'] ); ?>" />
+			<label for="geo_seo_og_image"><strong><?php esc_html_e( 'Imagen para redes sociales (Open Graph)', 'geo-seo-suite' ); ?></strong></label><br />
+			<?php Admin_Menu::render_media_field( 'geo_seo_og_image', '_geo_seo_og_image', $values['_geo_seo_og_image'], __( 'Selecciona la imagen Open Graph', 'geo-seo-suite' ) ); ?>
 		</p>
 		<p>
 			<label>

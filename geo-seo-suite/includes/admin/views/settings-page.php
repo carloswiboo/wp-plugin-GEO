@@ -26,7 +26,7 @@ $post_types   = get_post_types( array( 'public' => true ), 'objects' );
 			</tr>
 			<tr>
 				<th><label for="organization_logo"><?php esc_html_e( 'URL del logo', 'geo-seo-suite' ); ?></label></th>
-				<td><input type="text" class="regular-text" id="organization_logo" name="geo_seo_settings[organization_logo]" value="<?php echo esc_attr( $settings['organization_logo'] ); ?>" /></td>
+				<td><?php Admin_Menu::render_media_field( 'organization_logo', 'geo_seo_settings[organization_logo]', $settings['organization_logo'], __( 'Selecciona el logo', 'geo-seo-suite' ) ); ?></td>
 			</tr>
 			<tr>
 				<th><label for="social_profiles"><?php esc_html_e( 'Perfiles sociales (uno por línea)', 'geo-seo-suite' ); ?></label></th>
@@ -42,8 +42,8 @@ $post_types   = get_post_types( array( 'public' => true ), 'objects' );
 		<h2 class="title"><?php esc_html_e( 'Social (Open Graph / Twitter)', 'geo-seo-suite' ); ?></h2>
 		<table class="form-table" role="presentation">
 			<tr>
-				<th><label for="social_image"><?php esc_html_e( 'Imagen social por defecto (URL)', 'geo-seo-suite' ); ?></label></th>
-				<td><input type="text" class="regular-text" id="social_image" name="geo_seo_settings[social_image]" value="<?php echo esc_attr( $settings['social_image'] ); ?>" /></td>
+				<th><label for="social_image"><?php esc_html_e( 'Imagen social por defecto', 'geo-seo-suite' ); ?></label></th>
+				<td><?php Admin_Menu::render_media_field( 'social_image', 'geo_seo_settings[social_image]', $settings['social_image'], __( 'Selecciona la imagen social', 'geo-seo-suite' ) ); ?></td>
 			</tr>
 			<tr>
 				<th><label for="twitter_username"><?php esc_html_e( 'Usuario de Twitter/X', 'geo-seo-suite' ); ?></label></th>

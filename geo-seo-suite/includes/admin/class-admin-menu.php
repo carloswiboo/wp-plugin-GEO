@@ -21,8 +21,36 @@ class Admin_Menu {
 
 		add_action( 'admin_menu', array( $this, 'register_menu' ) );
 		add_action( 'admin_init', array( $this, 'register_settings' ) );
+		add_action( 'admin_enqueue_scripts', array( $this, 'enqueue_assets' ) );
 		add_action( 'admin_post_geo_seo_add_redirect', array( $this, 'handle_add_redirect' ) );
 		add_action( 'admin_post_geo_seo_delete_redirect', array( $this, 'handle_delete_redirect' ) );
+	}
+
+	/**
+	 * Carga el selector de medios de WordPress solo en la pantalla de Ajustes
+	 * del plugin (evita cargarlo de más en el resto del admin).
+	 */
+	public function enqueue_assets( $hook ) {
+		if ( 'toplevel_page_geo-seo-suite' !== $hook ) {
+			return;
+		}
+
+		wp_enqueue_media();
+		wp_enqueue_script( 'geo-seo-admin', GEO_SEO_URL . 'assets/js/admin.js', array( 'jquery' ), GEO_SEO_VERSION, true );
+	}
+
+	/**
+	 * Campo de texto + botón "Seleccionar imagen" (media uploader) + vista previa.
+	 * Reutilizado en la página de Ajustes y en el metabox de cada entrada.
+	 */
+	public static function render_media_field( $id, $name, $value, $title = '' ) {
+		?>
+		<input type="text" class="regular-text" id="<?php echo esc_attr( $id ); ?>" name="<?php echo esc_attr( $name ); ?>" value="<?php echo esc_attr( $value ); ?>" />
+		<button type="button" class="button geo-seo-media-button" data-target="<?php echo esc_attr( $id ); ?>" data-title="<?php echo esc_attr( $title ? $title : __( 'Seleccionar imagen', 'geo-seo-suite' ) ); ?>"><?php esc_html_e( 'Seleccionar imagen', 'geo-seo-suite' ); ?></button>
+		<button type="button" class="button geo-seo-media-remove" data-target="<?php echo esc_attr( $id ); ?>" style="<?php echo $value ? '' : 'display:none;'; ?>"><?php esc_html_e( 'Quitar', 'geo-seo-suite' ); ?></button>
+		<br />
+		<img id="<?php echo esc_attr( $id ); ?>_preview" src="<?php echo esc_url( $value ); ?>" style="max-width:150px;max-height:100px;margin-top:8px;<?php echo $value ? '' : 'display:none;'; ?>" alt="" />
+		<?php
 	}
 
 	public function register_menu() {
