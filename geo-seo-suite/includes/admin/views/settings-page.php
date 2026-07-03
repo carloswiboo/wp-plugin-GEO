@@ -13,12 +13,22 @@ $post_types   = get_post_types( array( 'public' => true ), 'objects' );
 ?>
 <div class="wrap">
 	<h1><?php esc_html_e( 'GEO SEO Suite — Ajustes', 'geo-seo-suite' ); ?></h1>
-	<p><?php esc_html_e( 'Configura cómo tu sitio se presenta a buscadores tradicionales y a motores de IA generativa.', 'geo-seo-suite' ); ?></p>
+	<p>
+		<?php esc_html_e( 'Configura cómo tu sitio se presenta a buscadores tradicionales y a motores de IA generativa.', 'geo-seo-suite' ); ?>
+		<?php
+		printf(
+			/* translators: %s: enlace a la página de guía */
+			esc_html__( 'Cada sección tiene una explicación breve; si quieres el detalle completo con ejemplos, revisa la %s.', 'geo-seo-suite' ),
+			'<a href="' . esc_url( admin_url( 'admin.php?page=geo-seo-suite-guide' ) ) . '">' . esc_html__( 'Guía', 'geo-seo-suite' ) . '</a>'
+		);
+		?>
+	</p>
 
 	<form method="post" action="options.php">
 		<?php settings_fields( 'geo_seo_settings_group' ); ?>
 
 		<h2 class="title"><?php esc_html_e( 'General', 'geo-seo-suite' ); ?></h2>
+		<p class="description" style="max-width:700px;"><?php esc_html_e( 'Datos base de tu marca/persona: nombre, logo y perfiles sociales. Se usan para armar los datos estructurados (Schema.org) de "Organization" que ayudan a Google y a las IA a identificar quién eres.', 'geo-seo-suite' ); ?></p>
 		<table class="form-table" role="presentation">
 			<tr>
 				<th><label for="organization_name"><?php esc_html_e( 'Nombre de la organización', 'geo-seo-suite' ); ?></label></th>
@@ -40,6 +50,7 @@ $post_types   = get_post_types( array( 'public' => true ), 'objects' );
 		</table>
 
 		<h2 class="title"><?php esc_html_e( 'Social (Open Graph / Twitter)', 'geo-seo-suite' ); ?></h2>
+		<p class="description" style="max-width:700px;"><?php esc_html_e( 'Controla la tarjeta (imagen + título + texto) que aparece automáticamente cuando alguien comparte un link de tu sitio en WhatsApp, Facebook o X/Twitter.', 'geo-seo-suite' ); ?></p>
 		<table class="form-table" role="presentation">
 			<tr>
 				<th><label for="social_image"><?php esc_html_e( 'Imagen social por defecto', 'geo-seo-suite' ); ?></label></th>
@@ -52,6 +63,7 @@ $post_types   = get_post_types( array( 'public' => true ), 'objects' );
 		</table>
 
 		<h2 class="title"><?php esc_html_e( 'Datos estructurados (Schema.org)', 'geo-seo-suite' ); ?></h2>
+		<p class="description" style="max-width:700px;"><?php esc_html_e( 'Agrega información invisible en el código de cada página que le explica a Google y a las IA exactamente qué es tu contenido. Es la señal más directa para que motores como ChatGPT o Perplexity puedan citar tu sitio con precisión.', 'geo-seo-suite' ); ?></p>
 		<table class="form-table" role="presentation">
 			<tr>
 				<th><?php esc_html_e( 'Activar Schema.org', 'geo-seo-suite' ); ?></th>
@@ -64,6 +76,7 @@ $post_types   = get_post_types( array( 'public' => true ), 'objects' );
 		</table>
 
 		<h2 class="title"><?php esc_html_e( 'Sitemap XML', 'geo-seo-suite' ); ?></h2>
+		<p class="description" style="max-width:700px;"><?php esc_html_e( 'Genera un mapa con todas las páginas de tu sitio para que los buscadores las encuentren sin tener que descubrirlas navegando enlace por enlace. Es como entregarle a Google un índice completo del sitio.', 'geo-seo-suite' ); ?></p>
 		<table class="form-table" role="presentation">
 			<tr>
 				<th><?php esc_html_e( 'Activar sitemap', 'geo-seo-suite' ); ?></th>
@@ -83,6 +96,7 @@ $post_types   = get_post_types( array( 'public' => true ), 'objects' );
 		</table>
 
 		<h2 class="title"><?php esc_html_e( 'robots.txt y bots de IA (GEO)', 'geo-seo-suite' ); ?></h2>
+		<p class="description" style="max-width:700px;"><?php esc_html_e( 'Decide qué "robots" automáticos pueden leer tu sitio, incluyendo los bots de las IA modernas (GPTBot de ChatGPT, ClaudeBot, PerplexityBot, Google-Extended, etc.). Dejarlos permitidos es lo recomendado si quieres que la gente te encuentre a través de respuestas de IA.', 'geo-seo-suite' ); ?></p>
 		<table class="form-table" role="presentation">
 			<tr>
 				<th><?php esc_html_e( 'Activar control de robots.txt', 'geo-seo-suite' ); ?></th>
@@ -103,6 +117,7 @@ $post_types   = get_post_types( array( 'public' => true ), 'objects' );
 		</table>
 
 		<h2 class="title"><?php esc_html_e( 'llms.txt', 'geo-seo-suite' ); ?></h2>
+		<p class="description" style="max-width:700px;"><?php esc_html_e( 'Genera un archivo pensado específicamente para IA: un resumen de qué trata tu sitio y enlaces a tus páginas más importantes, para que un modelo de lenguaje entienda tu contenido de un vistazo en vez de tener que leer todo el HTML.', 'geo-seo-suite' ); ?></p>
 		<table class="form-table" role="presentation">
 			<tr>
 				<th><?php esc_html_e( 'Activar llms.txt / llms-full.txt', 'geo-seo-suite' ); ?></th>
@@ -115,6 +130,7 @@ $post_types   = get_post_types( array( 'public' => true ), 'objects' );
 		</table>
 
 		<h2 class="title"><?php esc_html_e( 'Legibilidad', 'geo-seo-suite' ); ?></h2>
+		<p class="description" style="max-width:700px;"><?php esc_html_e( 'Al guardar una entrada o página, revisa el contenido y avisa (dentro del editor) si algo puede dificultar que buscadores o IA lo entiendan bien: imágenes sin texto alternativo, contenido muy corto o sin subtítulos. Solo avisa, no corrige nada automáticamente.', 'geo-seo-suite' ); ?></p>
 		<table class="form-table" role="presentation">
 			<tr>
 				<th><?php esc_html_e( 'Activar avisos de legibilidad', 'geo-seo-suite' ); ?></th>
@@ -131,6 +147,16 @@ $post_types   = get_post_types( array( 'public' => true ), 'objects' );
 			/* translators: %s: shortcode de ejemplo */
 			esc_html__( 'Tip: usa el shortcode %s en cualquier entrada o página para generar automáticamente un bloque FAQ visible y su Schema.org FAQPage correspondiente.', 'geo-seo-suite' ),
 			'<code>[geo_faq question="¿Pregunta?"]Respuesta aquí.[/geo_faq]</code>'
+		);
+		?>
+	</p>
+	<p>
+		<?php
+		printf(
+			/* translators: 1: enlace a Redirecciones, 2: enlace a Guía */
+			esc_html__( 'Las redirecciones 301 (para cuando cambia una URL) se manejan aparte, en %1$s. Para el detalle completo de cada función con ejemplos, revisa la %2$s.', 'geo-seo-suite' ),
+			'<a href="' . esc_url( admin_url( 'admin.php?page=geo-seo-suite-redirects' ) ) . '">' . esc_html__( 'Redirecciones', 'geo-seo-suite' ) . '</a>',
+			'<a href="' . esc_url( admin_url( 'admin.php?page=geo-seo-suite-guide' ) ) . '">' . esc_html__( 'Guía', 'geo-seo-suite' ) . '</a>'
 		);
 		?>
 	</p>

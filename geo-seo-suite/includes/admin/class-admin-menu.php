@@ -66,6 +66,7 @@ class Admin_Menu {
 
 		add_submenu_page( 'geo-seo-suite', __( 'Ajustes', 'geo-seo-suite' ), __( 'Ajustes', 'geo-seo-suite' ), 'manage_options', 'geo-seo-suite', array( $this, 'render_settings_page' ) );
 		add_submenu_page( 'geo-seo-suite', __( 'Redirecciones', 'geo-seo-suite' ), __( 'Redirecciones', 'geo-seo-suite' ), 'manage_options', 'geo-seo-suite-redirects', array( $this, 'render_redirects_page' ) );
+		add_submenu_page( 'geo-seo-suite', __( 'Guía: para qué sirve cada función', 'geo-seo-suite' ), __( 'Guía', 'geo-seo-suite' ), 'manage_options', 'geo-seo-suite-guide', array( $this, 'render_guide_page' ) );
 		add_submenu_page( 'geo-seo-suite', __( 'Acerca de / Actualizaciones', 'geo-seo-suite' ), __( 'Acerca de', 'geo-seo-suite' ), 'manage_options', 'geo-seo-suite-about', array( $this, 'render_about_page' ) );
 	}
 
@@ -121,6 +122,13 @@ class Admin_Menu {
 			return;
 		}
 		require GEO_SEO_DIR . 'includes/admin/views/redirects-page.php';
+	}
+
+	public function render_guide_page() {
+		if ( ! current_user_can( 'manage_options' ) ) {
+			return;
+		}
+		require GEO_SEO_DIR . 'includes/admin/views/guide-page.php';
 	}
 
 	public function render_about_page() {
