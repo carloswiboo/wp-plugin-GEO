@@ -3,10 +3,11 @@
  * Plugin Name:       GEO SEO Suite
  * Plugin URI:         https://github.com/carloswiboo/wp-plugin-GEO
  * Description:        Prepara el sitio para buscadores tradicionales (SEO) y para motores de IA generativa (GEO): datos estructurados, control de bots de IA, llms.txt, sitemap y más.
- * Version:             1.0.0
+ * Version:             1.0.1
  * Requires at least:  6.0
  * Requires PHP:        7.4
- * Author:              Tu nombre
+ * Author:              Carlos Francisco Estrada - Wiboo
+ * Author URI:          https://wiboo.com.mx/
  * License:             GPL-2.0-or-later
  * License URI:         https://www.gnu.org/licenses/gpl-2.0.html
  * Text Domain:         geo-seo-suite
@@ -17,7 +18,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 	exit; // Salir si se accede directamente.
 }
 
-define( 'GEO_SEO_VERSION', '1.0.0' );
+define( 'GEO_SEO_VERSION', '1.0.1' );
 define( 'GEO_SEO_FILE', __FILE__ );
 define( 'GEO_SEO_DIR', plugin_dir_path( __FILE__ ) );
 define( 'GEO_SEO_URL', plugin_dir_url( __FILE__ ) );
